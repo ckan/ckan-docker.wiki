@@ -1,4 +1,4 @@
-This wiki page will describe the changes needed to the ckan-docker repository to use **XLoader** rather than DataPusher. There is one major caveat though: The NGINX reverse proxy container has been taken out of the configuration. Also
+This wiki page will describe the changes needed to the this (ckan-docker) repository to use **XLoader** rather than DataPusher. There is one major caveat though: The NGINX reverse proxy container has been taken out of the configuration. Also
 
 At the time of putting this together (July 2023) the version of CKAN used is **2.10.1** and xloader **1.0.1**
 
