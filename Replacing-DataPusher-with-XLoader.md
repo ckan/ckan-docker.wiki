@@ -1,5 +1,16 @@
+This wiki page will describe the changes needed to the ckan-docker repository to use **XLoader** rather than DataPusher. There is one major caveat though: The NGINX reverse proxy container has been taken out of the configuration. Also
 
-1. Update the **docker-compose.yml** file
+At the time of putting this together (July 2023) the version of CKAN used is **2.10.1** and xloader **1.0.1**
+
+There are 3 file changes required:
+
+1. `docker-compose.yml`
+2. `.env`
+3. `Dockerfile`
+
+Also an xloader directory with the Dockerfile described below is needed
+
+1.  **docker-compose.yml**
 
 ```
 version: "3"
@@ -92,7 +103,7 @@ networks:
   redisnet:
     internal: true
 ```
-Here is the `.env` file used
+2. `.env`
 ```
 # Container names
 NGINX_CONTAINER_NAME=nginx
@@ -181,4 +192,21 @@ CKAN__HARVEST__MQ__TYPE=redis
 CKAN__HARVEST__MQ__HOSTNAME=redis
 CKAN__HARVEST__MQ__PORT=6379
 CKAN__HARVEST__MQ__REDIS_DB=1
+```
+
+3. Dockerfile
+```
+FROM ckan/ckan-base-xloader:1.0.1
+
+# Set up environment variables
+ENV APP_DIR=/srv/app
+ENV TZ=UTC
+RUN echo ${TZ} > /etc/timezone
+
+# Make sure both files are not exactly the same
+RUN if ! [ /usr/share/zoneinfo/${TZ} -ef /etc/localtime ]; then \
+        cp /usr/share/zoneinfo/${TZ} /etc/localtime ;\
+    fi ;
+
+EXPOSE 5000
 ```
