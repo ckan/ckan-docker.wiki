@@ -196,7 +196,7 @@ CKAN__HARVEST__MQ__PORT=6379
 CKAN__HARVEST__MQ__REDIS_DB=1
 ```
 
-3. Dockerfile
+3. `Dockerfile`
 ```
 FROM ckan/ckan-base-xloader:1.0.1
 
