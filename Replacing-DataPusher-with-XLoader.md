@@ -1,10 +1,10 @@
-This wiki page will describe the changes needed to this (ckan-docker) repository to use **XLoader** rather than DataPusher. Like DataPusher, XLoader is used to automatically download any tabular data files like CSV or Excel from resources when they are added to the CKAN site, parses them to extract the actual data, then uses the DataStore API to push the data into the CKAN's DataStore database
+Here we describe the changes needed to this (ckan-docker) repository to use the **XLoader** CKAN extension rather than DataPusher. Similar to  DataPusher, XLoader is used to automatically download any tabular data files like CSV or Excel from resources when they are added to the CKAN site, parses them to extract the actual data, and then uses the DataStore API to push the data into the CKAN's DataStore database
 
 There is one caveat though: The NGINX reverse proxy container has been taken out of the configuration.
 
-The XLoader CKAN extension is installed into the same container as CKAN core
+XLoader is installed into the same container as CKAN core
 
-At the time of putting this together (July 2023) the version of CKAN used is **2.10.1** and xloader **1.0.1**
+At the time of writing (July 2023) the version of CKAN used is **2.10.1** and xloader **1.0.1**
 
 There are 3 file changes required:
 
@@ -12,7 +12,7 @@ There are 3 file changes required:
 2. `.env`
 3. `Dockerfile`
 
-Also an xloader directory with the Dockerfile described below is needed
+Also an `xloader/` directory that includes the Dockerfile described below is needed
 
 1.  **docker-compose.yml**
 
