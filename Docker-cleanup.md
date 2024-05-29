@@ -16,4 +16,4 @@ NB: This will remove ALL Docker data so please use this sequence as a last resor
 `docker network rm $(docker network ls -q)`
 
 ### Clean up any unused data
-`docker system prune -a —volumes -f`
+`docker system prune -a -f`
